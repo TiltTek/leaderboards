@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Tilttek\Leaderboards\Exclusion;
 use Tilttek\Leaderboards\League\Leagues;
 use Tilttek\Leaderboards\Store\Valkey\ValkeyScoreStore;
 
@@ -9,7 +10,7 @@ use Tilttek\Leaderboards\Store\Valkey\ValkeyScoreStore;
  * What phil/dev-tools reads of this package: its paths and its exceptions to the shared configurations.
  */
 return [
-    'docs' => ['public' => true, 'words' => ['HMAC', 'Predis', 'Valkey']],
+    'docs' => ['public' => true, 'words' => ['HMAC', 'Predis', 'Valkey', 'HKDF']],
     'paths' => ['src', 'tests'],
     'infection' => [
         'mutators' => [
@@ -61,6 +62,13 @@ return [
             'ArrayItemRemoval' => [
                 'ignoreSourceCodeByRegex' => [
                     '.*\\$contribution, \\$timezone\\) \\?\\? \\[\\$value, \\$reachedAt\\];',
+                ],
+            ],
+            // A period without bounds, in `Exclusion::covers()`: a `Period` has both a start and an end, or neither, so
+            // missing one or missing both is the same test.
+            'LogicalOr' => [
+                'ignore' => [
+                    Exclusion::class.'::covers',
                 ],
             ],
             // The cohort of a member without a score the week before, in `Leagues::enter()`: a score of 0 and a score of

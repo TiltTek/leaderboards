@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e0fc9982e39de0461982069b738fc213cc83723e84aee5ea70ab261b018f26ae -->
+<!-- phil-dev source-sha256=0e6d87223241041dbbd8300548025a1d076587a84a55865475453d042509471f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,22 @@ Tous les changements notables de `tilttek/leaderboards` sont consignés dans ce 
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.0-alpha - 2026-12-15
 
-La prochaine version est la 0.2.2-alpha.
+### Ajouté
+
+- Exclusions (HD22) : `Leaderboards::exclude()` tient un membre à l'écart d'un classement, ou de tous, d'un moment à un
+  autre, le motif consigné ; `lift()` les annule et `exclusions()` lit le journal. Chaque période qu'une exclusion
+  chevauche laisse le membre de côté dans les classements, les rangs, les titres, les équipes et les instantanés, les
+  autres remontant ; un classement sans période bornée le laisse de côté tant qu'elle est en vigueur. `Exclusion`,
+  `Store\ExclusionStore` et `Store\InMemoryExclusionStore`, donné à `Leaderboards` en dernier argument ; les exclusions
+  sont exportées et effacées avec le membre (`Erasure::$exclusions`).
+
+### Modifié
+
+- `Leaderboards::export()` contient les `exclusions` du membre.
+
+## 0.2.2-alpha - 2026-12-01
 
 ### Sécurité
 
